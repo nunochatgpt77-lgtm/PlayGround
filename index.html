@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#10131c" />
+    <meta name="description" content="CELESTIAL LEGENDS: RISE OF THE GODS — aventura de fantasia em 3D." />
+    <title>CELESTIAL LEGENDS: RISE OF THE GODS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <main class="interface" id="interface">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✦</span><div><div class="brand-name">CELESTIAL <b>LEGENDS</b></div><div class="brand-sub">RISE OF THE GODS <i>•</i> EDIÇÃO FUNDADOR</div></div></div>
+        <div class="world-label"><span class="live-dot"></span><div><strong>VALE DE AURELIA</strong><small>REINO DE ELYNDOR · SERVIDOR 01</small></div></div>
+        <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Som">♫</button><button class="icon-btn" id="menuBtn" title="Menu">☰</button><div class="avatar-mini">✧</div></div>
+      </header>
+      <section class="hero-panel">
+        <div class="hero-portrait"><div class="portrait-symbol">♙</div><span class="portrait-ring"></span><span class="online-status"></span></div>
+        <div class="hero-info"><div class="hero-class">PALADINO CELESTIAL <span>✦</span></div><div class="hero-name">Aethon <span>·</span> <b>NÍVEL <span id="level">01</span></b></div><div class="hero-bars"><div class="stat-line"><span class="stat-icon heart">♥</span><div class="bar"><i id="healthBar"></i></div><small id="healthText">100 / 100</small></div><div class="stat-line"><span class="stat-icon mana">✧</span><div class="bar mana-bar"><i id="manaBar"></i></div><small id="manaText">60 / 60</small></div></div></div>
+      </section>
+      <section class="quest-card panel"><div class="panel-kicker"><span>✦</span> MISSÃO PRINCIPAL <span class="quest-count" id="questCount">0 / 3</span></div><h2>O Chamado da Aurora</h2><p>Afasta as sombras que infestam o vale.</p><div class="quest-objective"><span class="objective-diamond">◇</span><span>Derrota Guardiões da Sombra</span></div><div class="quest-progress"><i id="questProgress"></i></div><div class="quest-reward">RECOMPENSA <b>✧ 120 XP</b> <b>◈ 35 OURO</b></div></section>
+      <section class="location-toast" id="locationToast"><span>✦</span><div><small>DESCOBERTO</small><strong>Vale de Aurelia</strong></div></section>
+      <div class="minimap panel"><div class="map-title">⟡ &nbsp;VALE DE AURELIA <span>•••</span></div><canvas id="mapCanvas" width="180" height="142"></canvas><div class="map-coords">ELYNDOR <span>·</span> 42° N, 18° E</div></div>
+      <section class="xp-panel"><div class="xp-label"><span>✧ EXPERIÊNCIA</span><b id="xpText">0 / 100 XP</b></div><div class="xp-track"><i id="xpBar"></i></div></section>
+      <div class="currency"><span>◈</span> <b id="goldText">35</b> <small>OURO</small><span class="currency-sep">|</span><span class="shard">✧</span> <b>12</b></div>
+      <div class="action-bar"><button class="action-key" id="skill1"><span class="keycap">1</span><span class="skill-icon sword">⚔</span><small>GOLPE<br>CELESTIAL</small><i class="cooldown"></i></button><button class="action-key" id="skill2"><span class="keycap">2</span><span class="skill-icon burst">✺</span><small>EXPLOSÃO<br>SOLAR</small><i class="cooldown"></i></button><button class="action-key locked" id="skill3"><span class="keycap">3</span><span class="skill-icon">✧</span><small>AURA<br>SAGRADA</small><i class="cooldown"></i></button><button class="action-key divine" id="divineBtn"><span class="keycap">R</span><span class="skill-icon">♛</span><small>FORMA<br>DIVINA</small><div class="divine-meter"><i id="divineBar"></i></div></button><button class="action-key potion" id="potionBtn"><span class="keycap">H</span><span class="skill-icon">⚗</span><small>POÇÃO<br>VITAL</small></button></div>
+      <div class="utility-bar"><button class="utility active" data-tab="personagem"><span>♙</span>HERÓI</button><button class="utility" data-tab="inventario"><span>▤</span>MOCHILA</button><button class="utility" data-tab="missões"><span>⚑</span>MISSÕES</button><button class="utility" data-tab="mapa"><span>⌖</span>MAPA</button><button class="utility" data-tab="coleção"><span>✧</span>COLEÇÃO</button></div>
+      <div class="right-rail"><button class="rail-button" id="journalBtn"><span>⚑</span><small>DIÁRIO</small><i class="notification"></i></button><button class="rail-button" id="inventoryBtn"><span>▤</span><small>MOCHILA</small></button><button class="rail-button" id="characterBtn"><span>♙</span><small>HERÓI</small></button><button class="rail-button" id="wingsBtn"><span>✧</span><small>ASAS</small></button></div>
+      <div class="event-banner"><span class="event-icon">☼</span><div><small>EVENTO DO REINO</small><b>Presságio do Eclipse <em>· 04:32</em></b></div><span class="event-arrow">›</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="combat-flash" id="combatFlash"></div>
+      <div class="interaction-hint" id="interactionHint"><kbd>E</kbd><span>Interagir</span></div>
+      <div class="target-ui" id="targetUI"><div class="target-name"><span>✦</span> Guardião da Sombra <b>NÍVEL 1</b></div><div class="target-health"><i id="targetHealthBar"></i></div></div>
+      <div class="mobile-controls"><div class="joy-base" id="joyBase"><div class="joy-stick" id="joyStick"></div></div><div class="mobile-actions"><button id="mobileAttack">⚔</button><button id="mobileSkill">✺</button><button id="mobileDodge">➤</button></div></div>
+      <div class="help-hint">WASD mover <span>·</span> Rato câmara <span>·</span> Clique atacar <span>·</span> 1 / 2 habilidades</div>
+    </main>
+    <div class="modal-backdrop" id="modalBackdrop"><section class="modal panel" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
