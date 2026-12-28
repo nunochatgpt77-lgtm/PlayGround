@@ -4,21 +4,46 @@ const canvas=document.getElementById('world');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b7b8);scene.fog=new THREE.FogExp2(0x91aaa6,.0022);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x93bbc2);scene.fog=new THREE.FogExp2(0x91aaa6,.00155);
+// Céu celestial com nuvens volumétricas e brilho solar.
+const sky=new THREE.Mesh(new THREE.SphereGeometry(260,32,16),new THREE.MeshBasicMaterial({color:0xb9d9d6,side:THREE.BackSide,depthWrite:false}));scene.add(sky);
+for(let i=0;i<18;i++){const cloud=new THREE.Group();for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(2.5+Math.random()*2,10,7),new THREE.MeshBasicMaterial({color:0xf7f1dc,transparent:true,opacity:.72,depthWrite:false}));puff.position.set((j-2)*2.8,Math.random()*1.3,Math.random()*1.2);cloud.add(puff)}cloud.position.set((Math.random()-.5)*180,24+Math.random()*20,-55-Math.random()*110);scene.add(cloud)}
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1000);camera.position.set(0,16,24);
 
 scene.add(new THREE.HemisphereLight(0xbfd9d8,0x36512f,2.2));
-const sun=new THREE.DirectionalLight(0xffe7b5,3);sun.position.set(-25,40,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe7b5,3.4);sun.position.set(-25,40,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;scene.add(sun);
+const sunOrb=new THREE.Mesh(new THREE.SphereGeometry(4,16,12),new THREE.MeshBasicMaterial({color:0xfff1b0,transparent:true,opacity:.55}));sunOrb.position.set(-38,48,-80);scene.add(sunOrb);
+const motesGeo=new THREE.BufferGeometry();const motePos=[];for(let i=0;i<150;i++)motePos.push((Math.random()-.5)*110,1+Math.random()*18,-Math.random()*120);motesGeo.setAttribute('position',new THREE.Float32BufferAttribute(motePos,3));const motes=new THREE.Points(motesGeo,new THREE.PointsMaterial({color:0xffef9a,size:.18,transparent:true,opacity:.75,depthWrite:false}));scene.add(motes);
 
-const ground=new THREE.Mesh(new THREE.CircleGeometry(150,64),new THREE.MeshStandardMaterial({color:0x54753d,roughness:.95}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(18,170),new THREE.MeshStandardMaterial({color:0xb09b66,roughness:1}));road.rotation.x=-Math.PI/2;road.position.y=.015;road.receiveShadow=true;scene.add(road);
+const grassCanvas=document.createElement('canvas');grassCanvas.width=grassCanvas.height=512;const grassCtx=grassCanvas.getContext('2d');grassCtx.fillStyle='#547d43';grassCtx.fillRect(0,0,512,512);for(let i=0;i<4200;i++){const shade=['#638c4b','#416e3c','#749653','#395f38'][Math.floor(Math.random()*4)];grassCtx.globalAlpha=.12+Math.random()*.22;grassCtx.fillStyle=shade;grassCtx.beginPath();grassCtx.ellipse(Math.random()*512,Math.random()*512,1+Math.random()*3,1+Math.random()*2,Math.random()*Math.PI,0,Math.PI*2);grassCtx.fill()}grassCtx.globalAlpha=1;const grassTexture=new THREE.CanvasTexture(grassCanvas);grassTexture.wrapS=grassTexture.wrapT=THREE.RepeatWrapping;grassTexture.repeat.set(8,8);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(150,64),new THREE.MeshStandardMaterial({map:grassTexture,color:0xffffff,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(12,170),new THREE.MeshStandardMaterial({color:0xb7a276,roughness:1}));road.rotation.x=-Math.PI/2;road.position.y=.02;road.receiveShadow=true;scene.add(road);
+for(const side of [-1,1]){const edge=new THREE.Mesh(new THREE.PlaneGeometry(.35,170),new THREE.MeshStandardMaterial({color:0xd4c18d,roughness:.9}));edge.rotation.x=-Math.PI/2;edge.position.set(side*5.82,.035,0);scene.add(edge)}
 
 function mat(color){return new THREE.MeshStandardMaterial({color,roughness:.85})}
 function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.35*s, .55*s,4*s,7),mat(0x4b3525));trunk.position.y=2*s;trunk.castShadow=true;g.add(trunk);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.ConeGeometry((2.2-i*.35)*s,3.5*s,8),mat(i===1?0x3d6837:0x31582f));crown.position.y=(4+i*1.5)*s;crown.castShadow=true;g.add(crown)}g.position.set(x,0,z);scene.add(g)}
 for(let i=0;i<75;i++){let x=(Math.random()*-1+Math.random())*65,z=Math.random()*-140+70;if(Math.abs(x)<12) x+=(x<0?-1:1)*15;tree(x,z,.75+Math.random()*.55)}
+for(let i=0;i<9;i++){const side=i%2?-1:1;const peak=new THREE.Mesh(new THREE.ConeGeometry(16+Math.random()*8,28+Math.random()*15,7),new THREE.MeshStandardMaterial({color:i%2?0x718c70:0x829b7c,roughness:1,fog:true}));peak.position.set(side*(38+Math.random()*45),9,-112-Math.random()*35);peak.rotation.y=Math.random();scene.add(peak)}
+for(let i=0;i<42;i++){const side=i%2?-1:1,x=side*(6.8+Math.random()*9),z=18-Math.random()*105;const bush=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+Math.random()*.48,0),new THREE.MeshStandardMaterial({color:[0x638d4c,0x82994a,0x47754c][i%3],roughness:1}));bush.position.set(x,.35,z);bush.scale.y=.7;bush.castShadow=true;scene.add(bush)}
+// Ruínas e vegetação celestial ao longo da estrada.
+for(let i=0;i<12;i++){const side=i%2?-1:1;const x=side*(10+Math.random()*18),z=-20-Math.random()*100;const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.28+Math.random()*.18),new THREE.MeshStandardMaterial({color:i%3===0?0x77d5d0:0xbbe0a1,emissive:0x6ad6bd,emissiveIntensity:.35,roughness:.35}));crystal.position.set(x,.35,z);crystal.castShadow=true;scene.add(crystal)}
+for(let i=0;i<10;i++){const col=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.1,5,8),mat(0xaaa68d));col.position.set(i%2?-14:14,2.5,-10-i*9);col.rotation.z=(Math.random()-.5)*.08;col.castShadow=true;scene.add(col);const cap=new THREE.Mesh(new THREE.BoxGeometry(2.1,.35,2.1),mat(0xc3bea3));cap.position.set(col.position.x,5,col.position.z);cap.castShadow=true;scene.add(cap)}
 
 const player=new THREE.Group();scene.add(player);
-function makePlayer(){const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,1.25,5,8),mat(0xd1c277));body.position.y=1.8;body.castShadow=true;player.add(body);const armor=new THREE.Mesh(new THREE.CapsuleGeometry(.62,.9,5,8),mat(0x668f96));armor.position.y=1.8;armor.scale.z=.45;armor.castShadow=true;player.add(armor);const head=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),mat(0xe6b58f));head.position.y=3.05;head.castShadow=true;player.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.5,16,8,0,Math.PI*2,0,Math.PI*.55),mat(0xe4dcb1));hair.position.y=3.22;hair.castShadow=true;player.add(hair);const sword=new THREE.Mesh(new THREE.BoxGeometry(.08,2,.12),mat(0xd6edf0));sword.position.set(.95,1.9,-.1);sword.rotation.z=-.35;sword.castShadow=true;player.add(sword)}makePlayer();
+function makePlayer(){
+ const armorMat=mat(0x4c8791),goldMat=mat(0xd7b66a),darkMat=mat(0x263e52);
+ const cape=new THREE.Mesh(new THREE.ConeGeometry(.9,2.2,10),mat(0x294e70));cape.position.set(0,1.55,-.48);cape.scale.set(1,.72,.28);cape.castShadow=true;player.add(cape);
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,1.05,5,10),armorMat);body.position.y=1.72;body.castShadow=true;player.add(body);
+ const chest=new THREE.Mesh(new THREE.BoxGeometry(.76,.82,.22),goldMat);chest.position.set(0,1.93,.36);chest.rotation.x=-.08;chest.castShadow=true;player.add(chest);
+ const belt=new THREE.Mesh(new THREE.BoxGeometry(.94,.16,.48),darkMat);belt.position.set(0,1.25,0);player.add(belt);
+ for(const sx of [-.27,.27]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.6,4,8),darkMat);leg.position.set(sx,.62,0);leg.castShadow=true;player.add(leg);const boot=new THREE.Mesh(new THREE.BoxGeometry(.38,.22,.52),goldMat);boot.position.set(sx,.16,.12);boot.castShadow=true;player.add(boot)}
+ for(const sx of [-.68,.68]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.62,4,8),armorMat);arm.position.set(sx,1.95,.02);arm.rotation.z=sx*.22;arm.castShadow=true;player.add(arm);const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.3,12,8),goldMat);shoulder.position.set(sx*1.03,2.3,0);shoulder.scale.set(1.2,.72,1);shoulder.castShadow=true;player.add(shoulder)}
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.43,18,14),mat(0xe8c5a1));head.position.y=2.92;head.castShadow=true;player.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.46,16,10,0,Math.PI*2,0,Math.PI*.55),mat(0xdbc995));hair.position.y=3.08;hair.castShadow=true;player.add(hair);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(.57,.035,8,32),new THREE.MeshBasicMaterial({color:0xffedaa,transparent:true,opacity:.92}));halo.position.y=3.55;halo.rotation.x=Math.PI/2;player.add(halo);
+ const sword=new THREE.Mesh(new THREE.BoxGeometry(.09,1.65,.14),mat(0xdaf6ff));sword.position.set(.94,1.86,.22);sword.rotation.z=-.35;sword.castShadow=true;player.add(sword);
+ const guard=new THREE.Mesh(new THREE.BoxGeometry(.45,.09,.18),goldMat);guard.position.set(.94,1.14,.22);guard.rotation.z=-.35;player.add(guard)
+}makePlayer();
 
 const monsters=[];
 function makeMonster(x,z){const g=new THREE.Group();const fur=new THREE.MeshStandardMaterial({color:0x565665,roughness:.9});const body=new THREE.Mesh(new THREE.SphereGeometry(.72,12,8),fur);body.scale.set(1,1.1,.85);body.position.y=.9;body.castShadow=true;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.48,12,8),fur);head.position.set(0,1.05,.65);head.castShadow=true;g.add(head);const earGeo=new THREE.ConeGeometry(.18,.55,5);for(const sx of [-.32,.32]){const ear=new THREE.Mesh(earGeo,fur);ear.position.set(sx,1.55,.55);ear.rotation.z=sx*.35;ear.castShadow=true;g.add(ear)}const tail=new THREE.Mesh(new THREE.ConeGeometry(.25,1.2,6),fur);tail.position.set(0,.8,-.9);tail.rotation.x=-.75;tail.castShadow=true;g.add(tail);g.position.set(x,0,z);g.userData={hp:260,maxHp:260,alive:true,hit:0};scene.add(g);monsters.push(g)}
