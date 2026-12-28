@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <title>ASHEN CROWN — The Hollow March</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game" aria-label="Ashen Crown playable game">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>ASHEN CROWN</strong><small>THE HOLLOW MARCH</small></div></div>
+      <div class="region"><i></i><span>THE CINDER WASTES</span><b>✧</b></div>
+      <button id="sound" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="quest-card">
+      <div class="quest-kicker">✦ &nbsp; MAIN QUEST</div>
+      <h1>THE LAST<br>EMBER</h1>
+      <p>Slay the Hollow Warden<br>and break the ashen curse.</p>
+      <div class="objective"><span class="objective-icon">⚔</span><span id="objective">THE HOLLOW WARDEN</span><b id="objective-count">0 / 1</b></div>
+      <div class="quest-rule"><span></span></div>
+      <small class="quest-note">A kingdom remembers its ruin.</small>
+    </section>
+    <div class="boss-bar" id="bossbar"><div class="boss-heading"><span>☠ &nbsp; THE HOLLOW WARDEN</span><span id="boss-label">ANCIENT · LV. 18</span></div><div class="boss-track"><i id="boss-health"></i></div></div>
+    <div class="toast" id="toast">THE WARDEN STIRS</div>
+    <div class="crosshair"><i></i><i></i></div>
+    <aside class="right-rail"><div class="compass"><span>N</span><div class="compass-diamond">◆</div><small>—</small></div><div class="mini-map"><div class="map-grid"></div><span class="map-player">▲</span><span class="map-enemy">●</span><span class="map-label">CINDER<br>SHRINE</span></div><span class="map-caption">ASHEN FRONTIER <b>◈</b></span></aside>
+    <footer class="hud">
+      <section class="player-panel">
+        <div class="portrait"><span>♜</span><i></i></div>
+        <div class="player-info"><div class="player-name"><strong>KAEL VARRIC</strong><span>THE IRON OATH</span></div><div class="resource health"><span>HP</span><div><i id="hp-fill"></i></div><b id="hp-text">100</b></div><div class="resource mana"><span>FP</span><div><i id="fp-fill"></i></div><b id="fp-text">100</b></div><div class="level-line"><span>LV <b>42</b></span><i><em></em></i><small>8,420 / 12,000</small></div></div>
+      </section>
+      <div class="ability-row">
+        <button class="ability" id="ability-q"><kbd>Q</kbd><span class="ability-icon spell">✹</span><small>EMBER<br>BURST</small></button>
+        <button class="ability" id="ability-e"><kbd>E</kbd><span class="ability-icon heal">✚</span><small>IRON<br>WILL</small></button>
+        <button class="ability" id="ability-r"><kbd>R</kbd><span class="ability-icon ult">☼</span><small>OATH<br>BREAKER</small></button>
+        <div class="hotbar-divider"></div>
+        <button class="ability attack" id="attack"><kbd>SPACE</kbd><span class="ability-icon sword-icon">⚔</span><small>HEAVY STRIKE</small></button>
+        <button class="ability dodge" id="dodge"><kbd>SHIFT</kbd><span class="ability-icon">➤</span><small>DODGE</small></button>
+      </div>
+      <div class="controls-hint"><span>W A S D</span> MOVE <i></i> MOUSE LOOK <i></i> CLICK ATTACK</div>
+    </footer>
+    <div class="intro" id="intro"><div class="intro-content"><div class="sigil">✧</div><span class="intro-eyebrow">A DARK FANTASY ACTION RPG</span><h2>THE HOLLOW<br><em>MARCH</em></h2><p>The old gods are ash. The last light is yours to carry.</p><button id="begin">ENTER THE WASTES <b>→</b></button><div class="intro-hint">WASD TO MOVE &nbsp;·&nbsp; MOUSE TO LOOK &nbsp;·&nbsp; CLICK TO ATTACK</div></div></div>
+    <div class="death-screen" id="death"><span>THE EMBER FADES</span><button id="retry">RISE AGAIN</button></div>
+    <div class="mobile-controls"><div class="joy" id="joy"><i></i></div><div class="mobile-actions"><button data-action="dodge">↗</button><button data-action="attack">⚔</button><button data-action="q">✹</button></div></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
