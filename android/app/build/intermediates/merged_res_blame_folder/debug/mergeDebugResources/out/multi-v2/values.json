@@ -1,0 +1,28 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.celestialodyssey.game.app-mergeDebugResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "/home/runner/work/PlayGround/PlayGround/android/app/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "2",
+                        "startOffsets": "14",
+                        "endLines": "5",
+                        "endColumns": "10",
+                        "endOffsets": "261"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "10",
+                        "endOffsets": "302"
+                    }
+                }
+            ]
+        }
+    ]
+}

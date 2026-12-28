@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Celestial Odyssey 3D</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+
+    <header class="topbar">
+      <div class="profile">
+        <div class="portrait"><span>L</span></div>
+        <div class="identity"><b>Lúcifer <small>Lv.12</small></b><div class="health"><i id="healthFill"></i></div></div>
+      </div>
+      <div class="currencies">
+        <button class="currency gold" data-tab="gold"><i>◉</i><b id="gold">2480</b><em>+</em></button>
+        <button class="currency diamond" data-tab="diamond"><i>◆</i><b id="diamonds">125</b><em>+</em></button>
+      </div>
+      <button class="round settings" id="settingsBtn">⚙</button>
+    </header>
+
+    <section class="quest">
+      <h3><span>✦</span> Missão Principal</h3>
+      <p>Derrote lobos sombrios</p>
+      <div class="questtrack"><i id="questFill"></i></div>
+      <small id="questCount">0 / 8</small>
+    </section>
+
+    <div class="zone"><b>IV</b><div>Floresta<br><strong>Celestial</strong></div></div>
+
+    <div class="target" id="target">
+      <div><b id="targetName">Lobo Sombrio</b><span>Lv.10</span></div>
+      <div class="targetbar"><i id="targetFill"></i></div>
+    </div>
+
+    <div class="minimap"><canvas id="map" width="180" height="180"></canvas><b>FLORESTa<br><small>CELESTIAL</small></b></div>
+
+    <nav class="leftmenu">
+      <button id="shopBtn"><span>♛</span><b>LOJA</b></button>
+      <button id="bagBtn"><span>▣</span><b>BOLSA</b></button>
+    </nav>
+
+    <div class="joystick" id="joystick"><div id="stick"></div></div>
+
+    <div class="skills">
+      <button class="skill magic" id="skillMagic"><span>❄</span><small>2</small></button>
+      <button class="skill aura" id="skillAura"><span>✦</span><small>3</small></button>
+      <button class="skill potion" id="hpPotion"><span>●</span><b id="hpCount">8</b></button>
+      <button class="skill attack" id="attackBtn"><span>⚔</span><small>1</small></button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal" id="modal">
+      <section class="shop">
+        <button class="close" id="closeModal">×</button>
+        <h2 id="modalTitle">Loja Premium</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="diamond">◆ Diamantes</button>
+          <button class="tab" data-tab="gold">◉ Ouro</button>
+        </div>
+        <div class="items" id="shopGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
