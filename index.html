@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<title>ASHEN OATH — The Blackened March</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>EMBERFALL — Citadel of the Eclipse</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,26 +18,31 @@
 <body>
 <div id="game"><div id="scene"></div>
 <div class="vignette"></div><div class="grain"></div>
-<header class="topbar"><div class="brand"><span class="sigil">✦</span><span>ASHEN <b>OATH</b></span><small>THE BLACKENED MARCH</small></div><div class="chapter"><span>ACT I</span><i></i> THE CINDER WASTE</div><button id="sound" class="icon-btn" aria-label="Toggle sound">♫</button></header>
-<section class="quest"><div class="eyebrow">CURRENT OBJECTIVE</div><div class="quest-title">THE HOLLOW MUST FALL</div><p>Break the siege. Leave none standing.</p><div class="progress"><i id="quest-progress"></i></div><div class="quest-meta"><span>WAVE <b id="wave">01</b></span><span><b id="kills">0</b> / <b id="goal">8</b> SLAIN</span></div></section>
-<div class="bossbar" id="bossbar"><div class="boss-name">THE ASHEN COLOSSUS <span>✦</span></div><div class="boss-track"><i id="boss-fill"></i></div></div>
-<div class="center-message" id="message"><span>THE MARCH BEGINS</span></div>
+<header class="topbar"><div class="brand"><span class="sigil">✦</span><span>EMBER<b>FALL</b></span><small>CITADEL OF THE ECLIPSE</small></div><div class="chapter"><span>ACT I</span><i></i> THE OBSIDIAN FRONT</div><button id="sound" class="icon-btn" aria-label="Toggle sound">♫</button></header>
+<section class="quest"><div class="eyebrow">CURRENT OBJECTIVE</div><div class="quest-title">BREAK THE SIEGE</div><p>Defend the eclipse gate. Leave none standing.</p><div class="progress"><i id="quest-progress"></i></div><div class="quest-meta"><span>WAVE <b id="wave">01</b></span><span><b id="kills">0</b> / <b id="goal">8</b> VANQUISHED</span></div></section>
+<div class="bossbar" id="bossbar"><div class="boss-name">THE VOLCANIC TITAN <span>✦</span></div><div class="boss-track"><i id="boss-fill"></i></div></div>
+<div class="center-message" id="message"><span>THE ECLIPSE BEGINS</span></div>
 <div class="target-marker" id="target-marker"><i></i></div>
-<section class="player-panel"><div class="portrait"><span>☠</span><i id="level-label">LV 01</i></div><div class="stats"><div class="player-name">THE OATHBOUND <small>KNIGHT-ERRANT</small></div><div class="bar-label"><span>VITALITY</span><b id="hp-text">100 / 100</b></div><div class="meter health"><i id="health"></i></div><div class="bar-label"><span>MANA</span><b id="ember-text">100 / 100</b></div><div class="meter ember"><i id="ember"></i></div><div class="xp-track"><i id="xp-fill"></i></div></div><div class="souls">◈ <b id="souls">0</b><small>SOULS</small></div></section>
+<section class="player-panel"><div class="portrait"><span>☠</span><i id="level-label">LV 01</i></div><div class="stats"><div class="player-name">THE ECLIPSE WARDEN <small>VOID SENTINEL</small></div><div class="bar-label"><span>VITALITY</span><b id="hp-text">100 / 100</b></div><div class="meter health"><i id="health"></i></div><div class="bar-label"><span>MANA</span><b id="ember-text">100 / 100</b></div><div class="meter ember"><i id="ember"></i></div><div class="xp-track"><i id="xp-fill"></i></div></div><div class="souls">◈ <b id="souls">0</b><small>SOULS</small></div></section>
 <div class="mobile-controls"><div class="stick" id="stick" aria-label="Movement joystick"><i></i><span>MOVE</span></div><div class="touch-actions" aria-label="Combat actions"><button data-action="fire" aria-label="Hellfire"><span>✹</span><small>HELLFIRE</small></button><button data-action="storm" aria-label="Soul lightning"><span>ϟ</span><small>SOUL STORM</small></button><button data-action="judgment" aria-label="Judgment"><span>☼</span><small>JUDGMENT</small></button><button class="attack-button" data-action="strike" aria-label="Sword attack"><span>⚔</span><small>ATTACK</small></button></div></div>
 <div class="camera-hint" id="camera-hint"><span>SWIPE TO AIM</span></div>
 <div class="toast" id="toast"></div>
 <button class="shop-trigger" id="shop-trigger" aria-label="Open equipment shop">◆ <span>LOJA</span><b id="diamond-count">0</b></button>
 <div class="shop-screen" id="shop">
   <div class="shop-shell">
-    <header class="shop-header"><div><div class="eyebrow">THE ASHEN EXCHANGE</div><h2>EQUIPMENT</h2></div><div class="wallet"><small>DIAMONDS</small><b>◆ <span id="shop-diamond-count">0</span></b></div><button id="shop-close" aria-label="Close shop">×</button></header>
+    <header class="shop-header"><div><div class="eyebrow">THE CITADEL ARMORY</div><h2>EQUIPMENT</h2></div><div class="wallet"><small>SHARDS</small><b>◆ <span id="shop-diamond-count">0</span></b></div><button id="shop-close" aria-label="Close shop">×</button></header>
     <nav class="shop-tabs" aria-label="Shop categories"><button class="active" data-shop-tab="armor">ARMOR</button><button data-shop-tab="weapon">WEAPONS</button><button data-shop-tab="accessory">ACCESSORIES</button><button data-shop-tab="gem">GEMS</button></nav>
     <div class="shop-grid" id="shop-grid"></div>
   </div>
 </div>
-<div class="start-screen" id="start"><div class="start-mark">✦</div><div class="eyebrow">A SINGLE KNIGHT. AN ENDLESS WAR.</div><h1>ASHEN<br><em>OATH</em></h1><p>The dead have risen beneath the Cinder Keep.<br>Take up the blade. Hold the line.</p><button id="begin">ENTER THE WASTE <span>→</span></button><small>USE THE LEFT JOYSTICK · SWIPE RIGHT TO ROTATE CAMERA</small></div>
-<div class="pause-screen" id="pause"><div class="eyebrow">THE BATTLE WAITS</div><h2>PAUSED</h2><button id="resume">RETURN TO THE MARCH</button></div>
+<div class="start-screen" id="start"><div class="start-mark">✦</div><div class="eyebrow">A SINGLE WARDEN. AN ENDLESS WAR.</div><h1>EMBER<br><em>FALL</em></h1><p>The eclipse legion has crossed the black gate.<br>Take up the blade. Hold the citadel.</p><button id="begin">ENTER THE FRONT <span>→</span></button><small>USE THE LEFT JOYSTICK · SWIPE RIGHT TO ROTATE CAMERA</small></div>
+<div class="pause-screen" id="pause"><div class="eyebrow">THE BATTLE WAITS</div><h2>PAUSED</h2><button id="resume">RETURN TO THE FRONT</button></div>
 </div>
 <script type="module" src="game.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+</script>
 </body>
 </html>

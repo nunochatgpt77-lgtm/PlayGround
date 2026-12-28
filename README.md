@@ -1,18 +1,33 @@
-# PlayGround
+# EMBERFALL — Citadel of the Eclipse
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+Jogo de ação fantasy em 3D para desktop, tablet Android e outros navegadores modernos.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## Jogar no AI Game Maker
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/nunochatgpt77-lgtm/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/nunochatgpt77-lgtm/PlayGround)
+1. Abre este projeto no AI Game Maker.
+2. Seleciona **Preview**.
+3. Quando a tela iniciar, toca em **ENTER THE FRONT**.
 
-- 🎮 [Open the project](https://go.ondev.store/nunochatgpt77-lgtm/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/nunochatgpt77-lgtm/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/nunochatgpt77-lgtm/PlayGround).
-- 🛠️ [Check build runs](https://github.com/nunochatgpt77-lgtm/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/nunochatgpt77-lgtm/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/nunochatgpt77-lgtm).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+Não é necessário terminal, Python, servidor local ou compilação.
+
+A entrada do projeto é `index.html`; o jogo usa módulos JavaScript estáticos e Three.js através do CDN. Alguns ambientes de Preview precisam de acesso à internet para descarregar a biblioteca Three.js.
+
+## Testar num tablet Android
+
+1. Publica ou abre o link do projeto no Preview.
+2. Abre esse link no Chrome do tablet.
+3. Para instalar como aplicação: abre o menu Chrome → **Adicionar ao ecrã inicial** / **Instalar aplicação**.
+4. Toca no ícone de EMBERFALL no ecrã inicial para iniciar em modo tela cheia.
+
+### Controles touch
+
+- Joystick esquerdo: mover.
+- Duplo toque no joystick: esquivar.
+- Arrastar no lado direito da cena: girar a câmera.
+- Tocar num inimigo: bloquear alvo.
+- Botões à direita: ataque, habilidades e julgamento.
+- O progresso de inventário é guardado localmente no navegador.
+
+## Desenvolvimento
+
+Esta é uma página estática. Mantém `index.html`, `style.css`, `game.js`, `manifest.webmanifest` e `sw.js` na raiz do projeto.
