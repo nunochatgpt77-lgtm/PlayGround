@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Celestial Odyssey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+
+    <header class="topbar">
+      <div class="profile">
+        <div class="portrait"><div class="portrait-ring">L</div></div>
+        <div><div class="name">Lúcifer <b>Lv.12</b></div><div class="bar hp"><i id="topHp"></i></div></div>
+      </div>
+      <div class="currencies">
+        <button class="coin gold" id="goldBtn"><span>◉</span><b id="gold">2.480</b><i>+</i></button>
+        <button class="coin diamond" id="diamondBtn"><span>◆</span><b id="diamonds">125</b><i>+</i></button>
+      </div>
+      <button class="gear" id="settingsBtn" aria-label="Configurações">⚙</button>
+    </header>
+
+    <aside class="quest-panel">
+      <h3><span>✦</span> Missão Principal</h3>
+      <p id="questText">Derrote os lobos sombrios</p>
+      <div class="quest-progress"><i id="questBar"></i></div>
+      <small id="questCount">0 / 8</small>
+    </aside>
+
+    <div class="zone-title"><span>IV</span><div>Floresta<br><b>Celestial</b></div></div>
+
+    <div class="target-card" id="targetCard">
+      <div class="target-head"><b id="targetName">Lobo Sombrio</b><span id="targetLevel">Lv.10</span></div>
+      <div class="bar target"><i id="targetHp"></i></div>
+    </div>
+
+    <div class="minimap"><canvas id="map" width="190" height="190"></canvas><b>Floresta<br>Celestial</b></div>
+
+    <div class="party">
+      <button class="party-slot active">1</button><button class="party-slot">2</button><button class="party-slot">3</button>
+    </div>
+
+    <nav class="left-actions">
+      <button id="shopBtn"><span>♛</span><b>LOJA</b></button>
+      <button id="bagBtn"><span>▣</span><b>BOLSA</b></button>
+    </nav>
+
+    <div class="skill-ring">
+      <button class="skill basic" id="attackBtn" data-key="1"><span>⚔</span><small>1</small></button>
+      <button class="skill s2" data-key="2"><span>❄</span><small>2</small></button>
+      <button class="skill s3" data-key="3"><span>✦</span><small>3</small></button>
+      <button class="skill potion hp" id="hpPotion"><span>●</span><b id="hpCount">8</b></button>
+    </div>
+
+    <div class="joystick" id="joystick"><div id="stick"></div></div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal" id="modal">
+      <div class="shop-window">
+        <button class="close" id="closeModal">×</button>
+        <h2 id="modalTitle">Loja Premium</h2>
+        <div class="shop-tabs"><button class="tab active" data-tab="diamond">◆ Diamantes</button><button class="tab" data-tab="gold">◉ Ouro</button></div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
