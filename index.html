@@ -22,6 +22,14 @@
 <div class="mobile-controls"><div class="stick" id="stick" aria-label="Movement joystick"><i></i><span>MOVE</span></div><div class="touch-actions" aria-label="Combat actions"><button data-action="fire" aria-label="Hellfire"><span>✹</span><small>HELLFIRE</small></button><button data-action="storm" aria-label="Soul lightning"><span>ϟ</span><small>SOUL STORM</small></button><button data-action="judgment" aria-label="Judgment"><span>☼</span><small>JUDGMENT</small></button><button class="attack-button" data-action="strike" aria-label="Sword attack"><span>⚔</span><small>ATTACK</small></button></div></div>
 <div class="camera-hint" id="camera-hint"><span>SWIPE TO AIM</span></div>
 <div class="toast" id="toast"></div>
+<button class="shop-trigger" id="shop-trigger" aria-label="Open equipment shop">◆ <span>LOJA</span><b id="diamond-count">0</b></button>
+<div class="shop-screen" id="shop">
+  <div class="shop-shell">
+    <header class="shop-header"><div><div class="eyebrow">THE ASHEN EXCHANGE</div><h2>EQUIPMENT</h2></div><div class="wallet"><small>DIAMONDS</small><b>◆ <span id="shop-diamond-count">0</span></b></div><button id="shop-close" aria-label="Close shop">×</button></header>
+    <nav class="shop-tabs" aria-label="Shop categories"><button class="active" data-shop-tab="armor">ARMOR</button><button data-shop-tab="weapon">WEAPONS</button><button data-shop-tab="accessory">ACCESSORIES</button><button data-shop-tab="gem">GEMS</button></nav>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+</div>
 <div class="start-screen" id="start"><div class="start-mark">✦</div><div class="eyebrow">A SINGLE KNIGHT. AN ENDLESS WAR.</div><h1>ASHEN<br><em>OATH</em></h1><p>The dead have risen beneath the Cinder Keep.<br>Take up the blade. Hold the line.</p><button id="begin">ENTER THE WASTE <span>→</span></button><small>USE THE LEFT JOYSTICK · SWIPE RIGHT TO ROTATE CAMERA</small></div>
 <div class="pause-screen" id="pause"><div class="eyebrow">THE BATTLE WAITS</div><h2>PAUSED</h2><button id="resume">RETURN TO THE MARCH</button></div>
 </div>
